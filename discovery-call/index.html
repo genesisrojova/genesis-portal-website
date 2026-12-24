@@ -69,18 +69,25 @@
 </main>
 <script>
 {
-  // Enlarge the calendar to fill its box. Calendly reports how tall its content is.
+  // Enlarge the calendar to fill its box. Calendly reports how tall its content is,
+  // and leaves over 100px empty under the month, so that part may run past the box.
+  // The details form uses its full height, so there the calendar keeps to the box.
   const box = document.getElementById('calendar'), frame = document.getElementById('booking');
-  let content = 520;
+  const spare = 90;
+  let content = 602, form = false;
   const fit = () => {
-    const scale = Math.max(1, Math.min(1.4, box.clientHeight / content, box.clientWidth / 700));
+    const needed = form ? content : content - spare;
+    const scale = Math.max(1, Math.min(1.4, box.clientHeight / needed, box.clientWidth / 540));
+    const room = box.clientHeight / scale;
     frame.style.width = 100 / scale + '%';
-    frame.style.height = 100 / scale + '%';
+    frame.style.height = (!form && needed <= room ? Math.max(content, room) : room) + 'px';
     frame.style.transform = 'scale(' + scale + ')';
   };
   addEventListener('resize', fit);
   addEventListener('message', e => {
-    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.page_height') return;
+    if (e.origin !== 'https://calendly.com' || !e.data) return;
+    if (e.data.event === 'calendly.date_and_time_selected') { form = true; fit(); }
+    if (e.data.event !== 'calendly.page_height') return;
     const h = parseInt(e.data.payload && e.data.payload.height, 10);
     if (h > 300 && h < 3000) { content = h; fit(); }
   });
