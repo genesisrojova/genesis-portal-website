@@ -145,12 +145,19 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 #experience { background: linear-gradient(rgba(226,236,244,.74), rgba(226,236,244,.6)), url(/img/stock/laptop.webp) center / cover; }
 .jobs > * { background: rgba(255,255,255,.95); border-radius: 14px; padding: clamp(18px, 2.2vw, 32px); box-shadow: 0 14px 34px rgba(16,42,64,.18); }
 .jobs { gap: 20px; }
-#pricing { background: radial-gradient(60% 90% at 0 0, #cfe2f1, rgba(207,226,241,0)), radial-gradient(70% 100% at 100% 100%, #f8dfa4, rgba(248,223,164,0)), #faf5e8; }
+#pricing { background: linear-gradient(90deg, rgba(247,251,254,.97) 22%, rgba(247,251,254,.7) 44%, rgba(247,251,254,0) 66%), url(/img/art/ribbon-light.webp) center / cover, #e6f0f8; }
 #pricing .lead { color: #3f4d58; }
 .custom { background: radial-gradient(60% 100% at 100% 0, #9fc6e4, rgba(159,198,228,0)), linear-gradient(150deg, #e6f0f8, #c6ddef); }
-.start { background: linear-gradient(100deg, rgba(18,50,77,.97) 40%, rgba(29,87,136,.78)), url(/img/stock/planner.webp) right center / cover; color: var(--white); }
+.start { background: linear-gradient(180deg, rgba(18,50,77,0) 12%, rgba(18,50,77,.88) 46%, #12324d 66%), linear-gradient(90deg, rgba(18,50,77,.9) 20%, rgba(18,50,77,0) 62%), url(/img/art/ribbon-navy.webp) center top / cover, #12324d; color: var(--white); padding-top: clamp(64px, 8vw, 120px); }
 .start .steps p { color: #dbe6ee; } .start .steps li::before { background: var(--gold); color: var(--ink); }
 .garden { background: linear-gradient(90deg, rgba(247,248,240,.45), rgba(247,248,240,.86) 42%, rgba(247,248,240,.7)), url(/img/stock/garden.webp) center / cover; }
+
+/* Rendered graphics */
+.main-plan { background: linear-gradient(200deg, rgba(29,87,136,.1), rgba(29,87,136,.94) 46%), url(/img/art/ribbon-navy.webp) 82% 0 / auto 78% no-repeat, var(--blue); }
+.build { overflow: hidden; padding-top: 0; }
+.build img { width: calc(100% + 2 * clamp(20px, 2.2vw, 32px)); max-width: none; margin: 0 calc(-1 * clamp(20px, 2.2vw, 32px)) 16px; height: clamp(104px, 19svh, 190px); object-fit: cover; }
+.build .want { font-size: clamp(1.3rem, 1.7vw, 1.6rem); }
+.build .four { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-block: auto; padding-block: 12px; } .build .four li { border: 0; padding-block: 3px; }
 
 @media (max-width: 1060px) {
   .nav .wrap { flex-wrap: wrap; gap: 0 12px; padding-block: 8px; } .links { order: 3; width: 100%; overflow-x: auto; padding-block: 8px 4px; scrollbar-width: none; } .links a { flex: none; } html { scroll-padding-top: 136px; }
@@ -175,6 +182,8 @@ section { padding-block: clamp(52px, 6vw, 88px); }
   .screen { padding-block: 20px; } .areas { gap: 10px; margin-top: 12px; } .area, .area.wide { grid-template-rows: 116px 1fr; } .copy { padding: 10px 12px 12px; } .copy h3 { font-size: 1.1rem; } .copy p { font-size: 1rem; line-height: 1.35; margin-top: 3px; }
   .heat { padding: 8px; border: 0; } .heat h4, .key, .heat text { display: none; } .board { gap: 6px; padding: 8px; } .deal { color: transparent; padding: 0; height: 20px; margin-bottom: 5px; } .board h4 { font-size: 0; padding: 0; } .inbox { left: 8px; right: 8px; bottom: 8px; } .inbox li { padding: 6px 9px; } .inbox em { display: none; }
   .custom .wrap { grid-template-columns: 1fr; gap: 12px; } .custom .lead { font-size: 1rem; margin-top: 6px; } .scope { display: none; } .build { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 14px 16px; } .build h3 { font-size: 1.3rem; } .from { margin: 0; flex-wrap: nowrap; } .from span { font-size: .95rem; padding: 4px 9px; } .from strong { font-size: 2rem; } .higher { grid-column: 1 / -1; margin: 0; padding: 9px 12px; font-size: 1rem; line-height: 1.35; } .want, .four { grid-column: 1 / -1; margin: 0; padding: 0; font-size: 1.05rem; } .want { font-size: 1.15rem; } .four { display: grid; grid-template-columns: auto auto; } .four li { padding-block: 2px; border: 0; } .build .btn { grid-column: 1 / -1; min-height: 44px; }
+  .build { grid-template-columns: 104px 1fr; padding-top: 14px; } .build img { grid-row: span 2; width: 104px; height: 78px; margin: 0; border-radius: 8px; } .build h3 { align-self: end; } .build .want, .build .four { font-size: 1.05rem; margin: 0; padding: 0; }
+  .start { padding-top: 60px; background: linear-gradient(180deg, rgba(18,50,77,.15), rgba(18,50,77,.9) 150px, #12324d 260px), url(/img/art/ribbon-navy.webp) 70% 0 / auto 300px no-repeat, #12324d; }
   .links a { padding-inline: 13px; }
   .exp { padding-block: 28px; } .jobs { gap: 12px; margin-top: 14px; } .jobs li { padding-block: 2px; font-size: 1rem; }
   .quick { padding-block: 24px; } .quick h2 { font-size: 1.75rem; } .quick .lead { font-size: 1rem; margin-top: 4px; } .pick { margin-top: 12px; }
