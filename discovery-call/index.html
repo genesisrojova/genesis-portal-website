@@ -31,7 +31,7 @@
   .main { display: flex; flex-direction: column; padding: 14px; background: var(--stone); }
   .card { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: 0 18px 50px rgba(16,26,34,.2); }
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; background: var(--blue); color: var(--white); padding: 10px 16px; }
-  .top h2 { font-size: 1.65rem; line-height: 1.15; } .top p { font-size: 1rem; line-height: 1.35; }
+  .top h2 { font-size: 1.65rem; line-height: 1.15; } .top p { font-size: 1rem; line-height: 1.35; white-space: nowrap; }
   .calendar { position: relative; flex: 1; min-height: 0; overflow: hidden; }
   .calendar p { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); }
   .calendar iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
@@ -49,7 +49,7 @@
     .app { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
     .side { padding: 4px 18px 12px; min-height: 118px; } .side img { left: auto; width: 46%; object-position: 50% 10%; } .side::after { background: linear-gradient(90deg, var(--night) 54%, rgba(16,26,34,.35) 74%, rgba(16,26,34,0)); }
     .side h1 { font-size: 1.6rem; max-width: 8.4em; } .side .who, .side dl, .help { display: none; }
-    .main { flex: 1; padding: 8px; } .top { padding: 10px 14px; } .top h2 { font-size: 1.4rem; } .top p { font-size: 1rem; }
+    .main { flex: 1; padding: 8px; } .top { padding: 10px 14px; } .top h2 { font-size: 1.4rem; } .top p { white-space: normal; }
     .calendar { flex: none; height: max(500px, 100svh - 330px); } .fine { display: block; padding-inline: 14px; }
     .done { padding: 20px; gap: 14px; } .done h2 { font-size: 2.4rem; } .done .lead { font-size: 1.1rem; } .done li { grid-template-columns: 1fr; gap: 0; padding-block: 9px; } .done .btn { width: 100%; }
   }
