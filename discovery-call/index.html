@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Discovery Call | Genesis Narag Rojo</title>
+<meta name="description" content="Pick a time for a 30-minute discovery call with Genesis Narag Rojo, Virtual Assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --black: #33322e; --paper: #f7f6f3; --white: #fff; --muted: #63676b; --line: #d8dbe2; --mauve: #7e6767; --sage: #b3bbab; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--black); background: var(--paper); line-height: 1.6; }
+  a:focus-visible { outline: 3px solid var(--mauve); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  .topbar { background: var(--black); }
+  .topbar .wrap { display: flex; justify-content: space-between; gap: 20px; }
+  .topbar a { color: var(--white); text-decoration: none; font-size: .85rem; font-weight: 500; padding: 13px 0; }
+  .topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: end; padding-top: 56px; }
+  .hero-text { align-self: center; padding-bottom: 56px; }
+  h1 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.7rem, 6.4vw, 4.8rem); line-height: 1.02; }
+  h1 span { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; text-transform: none; font-size: .56em; line-height: 1.2; color: var(--mauve); margin-bottom: 6px; }
+  .hero-text p { font-size: 1.08rem; max-width: 34em; margin-top: 20px; }
+  .btn { display: inline-block; background: var(--mauve); color: var(--white); text-decoration: none; font-weight: 600; padding: 14px 28px; margin-top: 26px; }
+  .btn:hover { background: var(--black); }
+  .photo { justify-self: center; width: 100%; max-width: 330px; border: 2px solid var(--mauve); border-bottom: 0; border-radius: 170px 170px 0 0; overflow: hidden; background: var(--white); }
+  .photo img { display: block; width: 100%; height: auto; padding-top: 14px; }
+
+  .book { background: var(--white); border-top: 2px solid var(--mauve); padding: 56px 0; }
+  h2 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.9rem; line-height: 1.2; }
+  .book .note { color: var(--muted); margin: 8px 0 24px; }
+  .calendar { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
+  .calendar iframe { display: block; width: 100%; height: 760px; border: 0; }
+  .fallback { color: var(--muted); font-size: .95rem; margin-top: 16px; }
+  .fallback a { color: var(--mauve); font-weight: 600; }
+
+  .details { padding: 60px 0; }
+  .details .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .details dl, .details ol { margin-top: 18px; }
+  .details dl > div, .details li { border-top: 1px solid var(--line); padding: 14px 0; }
+  .details dt, .details strong { display: block; font-weight: 600; }
+  .details dd { margin: 0; }
+  .details ol { list-style: none; }
+
+  footer { background: var(--black); color: #d6d6d3; font-size: .9rem; padding: 24px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { color: inherit; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 0; padding-top: 36px; }
+    .hero-text { padding-bottom: 28px; }
+    .photo { max-width: 220px; }
+    .book { padding: 40px 0; }
+    .calendar { margin: 0 -8px; }
+    .calendar iframe { height: 900px; }
+    .details { padding: 44px 0; }
+    .details .wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar"><div class="wrap">
+  <a href="/">See my portfolio</a>
+  <a href="mailto:genesisrojova@gmail.com">Email me</a>
+</div></nav>
+
+<main>
+<header class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1><span>Let's talk about</span>What's on your plate</h1>
+    <p>I'm Genesis Narag Rojo, a Virtual Assistant based in the Philippines. I help founders, CEOs and business owners with admin, reporting, lead pipelines and social media.</p>
+    <a class="btn" href="#book">Pick a time</a>
+  </div>
+  <div class="photo"><img src="/img/genesis-discovery.webp" width="760" height="738" alt="Genesis Narag Rojo"></div>
+</div></header>
+
+<section class="book" id="book"><div class="wrap">
+  <h2>Book your 30-minute call</h2>
+  <p class="note">Times show in your own time zone. You can change it inside the calendar.</p>
+  <!-- To switch booking service, change the address in the iframe and in the link below it. -->
+  <div class="calendar"><iframe id="booking" src="https://calendly.com/genesisrojova/30min?embed_type=Inline&amp;embed_domain=genesis-portfolio-website.vercel.app" title="Choose a date and time for your discovery call"></iframe></div>
+  <p class="fallback">Calendar not loading? <a href="https://calendly.com/genesisrojova/30min" target="_blank" rel="noopener">Open the booking page</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
+</div></section>
+
+<section class="details"><div class="wrap">
+  <div>
+    <h2>What we'll talk about</h2>
+    <dl>
+      <div><dt>Your workload</dt><dd>The tasks that take up your time or keep getting pushed back.</dd></div>
+      <div><dt>Your setup</dt><dd>The tools you use now and how your team works day to day.</dd></div>
+      <div><dt>The right support</dt><dd>What I can take over, and whether part-time or full-time suits you.</dd></div>
+    </dl>
+  </div>
+  <div>
+    <h2>What happens next</h2>
+    <ol>
+      <li><strong>You get a proposal</strong>It outlines the services that match what you need.</li>
+      <li><strong>We agree on the details</strong>If you're ready to go ahead, we finalize the contract and first invoice.</li>
+      <li><strong>We start</strong>You fill out a short onboarding form, share the accounts I need, and I begin.</li>
+    </ol>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Genesis Narag Rojo</span><a href="https://www.linkedin.com/in/genesis-rojo-51979b3a3/">LinkedIn</a></div></footer>
+
+<script>
+  // Calendly reports its content height, so the calendar can grow instead of scrolling inside the page.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.page_height') return;
+    var h = parseInt(e.data.payload && e.data.payload.height, 10);
+    if (h > 300 && h < 3000) document.getElementById('booking').style.height = h + 'px';
+  });
+</script>
+</body>
+</html>
