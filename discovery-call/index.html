@@ -11,73 +11,100 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://calendly.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/portfolio.css">
 <style>
-  .app { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100svh; min-height: 560px; }
-  .side { position: relative; background: var(--night) url(/img/stock/office.webp) 30% center / cover; color: var(--white); padding: 20px 28px 24px; display: flex; flex-direction: column; overflow: hidden; }
-  .side::before { content: ""; position: absolute; inset: 0; background: rgba(12,20,27,.86); }
-  .side > * { position: relative; }
-  .back { align-self: flex-start; padding-block: 8px; font-weight: 500; text-underline-offset: 5px; }
-  .side img { width: auto; height: clamp(150px, 31svh, 300px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; margin-top: 12px; align-self: flex-start; box-shadow: 0 14px 36px rgba(0,0,0,.45); }
-  .side h1 { font-size: 1.75rem; line-height: 1.1; margin-top: 18px; }
-  .who { color: #cbd4da; margin-top: 4px; }
-  .side dl { margin-top: auto; padding-top: 14px; }
-  .side dl div { border-top: 1px solid rgba(255,255,255,.22); padding-block: 9px; line-height: 1.4; }
-  .side dt { font-weight: 600; } .side dd { margin: 0; color: #d3dbe1; }
+  .app { display: grid; grid-template-columns: minmax(280px, 1fr) auto; height: 100svh; min-height: 540px; background: var(--night); }
+  .side { position: relative; background: var(--night); color: var(--white); padding: 18px clamp(22px, 2.6vw, 48px) 24px; display: flex; flex-direction: column; overflow: hidden; }
+  .side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 20%; }
+  .side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(11,22,26,.45), rgba(11,22,26,0) 16%, rgba(11,22,26,0) 34%, rgba(11,22,26,.82) 62%, rgba(11,22,26,.95)); }
+  .side > :not(img) { position: relative; z-index: 1; }
+  .back { align-self: flex-start; padding-block: 8px; font-weight: 600; text-underline-offset: 5px; }
+  .side h1 { font-size: clamp(2.1rem, 3.3vw, 3.7rem); line-height: 1; margin-top: auto; }
+  .who { margin-top: 8px; font-size: 1.1rem; color: #e6ecee; }
+  .side dl { margin-top: 14px; }
+  .side dl div { display: grid; grid-template-columns: 4.4em 1fr; border-top: 1px solid rgba(255,255,255,.28); padding-block: 8px; line-height: 1.35; }
+  .side dt { font-weight: 600; } .side dd { margin: 0; color: #e0e7ea; }
 
-  .main { display: flex; flex-direction: column; padding: 20px clamp(20px, 3vw, 44px) 14px; }
-  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; }
-  .top h2 { font-size: 1.9rem; }
-  .extend { background: #fdeee8; border-radius: 8px; padding: 9px 15px; line-height: 1.4; }
-  .calendar { position: relative; flex: 1; min-height: 0; margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
+  .main { display: flex; flex-direction: column; padding: 14px; background: var(--stone); }
+  .card { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: 0 18px 50px rgba(16,26,34,.2); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; background: var(--blue); color: var(--white); padding: 10px 22px; }
+  .top h2 { font-size: 1.65rem; line-height: 1.15; } .top p { font-size: 1rem; line-height: 1.35; }
+  .calendar { position: relative; flex: 1; min-height: 0; overflow: hidden; }
   .calendar p { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); }
   .calendar iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
-  .fine { color: var(--soft); font-size: .95rem; line-height: 1.45; margin-top: 10px; } .fine strong { color: var(--ink); } .fine a { color: var(--blue); font-weight: 500; }
+  .fine { background: #e9eef1; padding: 8px 22px; font-size: .92rem; line-height: 1.4; } .fine a { color: var(--blue); font-weight: 500; }
+
+  .done { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 3svh, 32px); padding: clamp(22px, 4vw, 64px); background: var(--blue); color: var(--white); overflow: auto; }
+  .done[hidden] { display: none; }
+  .done h2 { font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1; } .done .lead { color: var(--white); font-size: 1.25rem; }
+  .done li { font-size: clamp(1.0625rem, 1.25vw, 1.4rem); display: grid; grid-template-columns: 8em 1fr; gap: 4px 16px; padding-block: 13px; border-top: 1px solid rgba(255,255,255,.35); line-height: 1.4; } .done b { font-weight: 600; }
+  .done .actions { margin: 0; } .done .btn { min-height: 58px; padding-inline: 28px; font-size: 1.1rem; } .done .open { background: var(--white); color: var(--blue); box-shadow: 0 10px 28px rgba(0,0,0,.25); } .done .open:hover { background: #e3edf4; }
+  .done svg { width: 22px; height: 22px; margin-right: 10px; } .done > p a { font-weight: 600; text-underline-offset: 4px; }
+  .done :focus-visible { outline-color: var(--white); }
 
   @media (max-width: 860px) {
     .app { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
-    .side { display: grid; grid-template-columns: 74px 1fr; gap: 0 14px; padding: 6px 18px 12px; }
-    .back { grid-column: 1 / -1; } .side img { width: 74px; height: 84px; margin: 0; grid-row: span 2; }
-    .side h1 { font-size: 1.45rem; margin: 0; align-self: end; } .side .who { margin: 0; line-height: 1.35; }
-    .side dl { display: none; }
-    .main { flex: 1; padding: 12px 12px 14px; } .top { gap: 6px; } .top h2 { font-size: 1.35rem; } .extend { width: 100%; padding: 7px 12px; font-size: 1rem; }
-    .calendar { flex: none; height: max(480px, 100svh - 330px); margin-top: 10px; }
+    .side { padding: 4px 18px 12px; min-height: 118px; } .side img { left: auto; width: 46%; object-position: 50% 10%; } .side::after { background: linear-gradient(90deg, var(--night) 54%, rgba(16,26,34,.35) 74%, rgba(16,26,34,0)); }
+    .side h1 { font-size: 1.6rem; max-width: 8.4em; } .side .who, .side dl { display: none; }
+    .main { flex: 1; padding: 8px; } .top { padding: 10px 14px; } .top h2 { font-size: 1.4rem; } .top p { font-size: 1rem; }
+    .calendar { flex: none; height: max(500px, 100svh - 330px); } .fine { padding-inline: 14px; }
+    .done { padding: 20px; gap: 14px; } .done h2 { font-size: 2.4rem; } .done .lead { font-size: 1.1rem; } .done li { grid-template-columns: 1fr; gap: 0; padding-block: 9px; } .done .btn { width: 100%; }
   }
 </style>
 </head>
-<body>
+<body class="folio">
 <main class="app">
   <div class="side dark">
+    <img src="/img/banner-phone.webp" width="1080" height="1013" alt="Genesis Rojo in a blue shirt, standing in a garden">
     <a class="back" href="/">Back to portfolio</a>
-    <img src="/img/genesis-hd.webp" width="1120" height="1401" alt="Genesis Rojo in a blue shirt, outdoors">
-    <h1>Book a discovery call</h1>
-    <p class="who">with Genesis Rojo, Virtual Assistant</p>
+    <h1>Discovery call with Genesis Rojo</h1>
+    <p class="who">Virtual Assistant for founders and CEOs</p>
     <dl>
+      <div><dt>About</dt><dd>What's taking up your time, and what I can take over or build</dd></div>
       <div><dt>When</dt><dd>Monday to Friday, 9 AM to 2 PM US Eastern time</dd></div>
       <div><dt>Where</dt><dd>On Zoom, with the link sent by email</dd></div>
-      <div><dt>What we'll cover</dt><dd>What's taking up your time, and what I can take over or build</dd></div>
     </dl>
   </div>
 
-  <div class="main">
-    <div class="top"><h2>Pick a day and time</h2><p class="extend"><strong>30-minute meeting.</strong> If we need more time, we can extend the call.</p></div>
-    <!-- To switch booking service, change the address in the iframe and in the link below it. -->
-    <div class="calendar" id="calendar"><p>Loading open times</p><iframe id="booking" src="https://calendly.com/genesisrojova/30min?embed_type=Inline&amp;embed_domain=genesis-portfolio-website.vercel.app&amp;hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;primary_color=1d5788&amp;text_color=17222c" title="Choose a date and time for your discovery call"></iframe></div>
-    <p class="fine"><strong>This call will be recorded</strong> for quality and security purposes. The recording is for internal use only. Calendar not loading? <a href="https://calendly.com/genesisrojova/30min" target="_blank" rel="noopener">Open the booking page</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
+  <div class="main" id="main">
+    <div class="card" id="pick">
+      <div class="top"><h2>Pick a day and time</h2><p><strong>30-minute meeting.</strong> If we need more time, we can extend the call.</p></div>
+      <!-- To switch booking service, change the address in the script and in the link below. -->
+      <div class="calendar" id="calendar"><p>Loading open times</p><iframe id="booking" title="Choose a date and time for your discovery call"></iframe></div>
+      <p class="fine"><strong>This call will be recorded</strong> for quality and security purposes, for internal use only. Not loading? <a href="https://calendly.com/genesisrojova/30min" target="_blank" rel="noopener">Open Calendly</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
+    </div>
+    <div class="card done" id="done" tabindex="-1" hidden>
+      <div><h2>You're booked.</h2><p class="lead">Your discovery call with Genesis Rojo is confirmed. The invitation is on its way to your email.</p></div>
+      <ul>
+        <li><b>The call</b><span>What's taking up your time, and what I can take over or build for you.</span></li>
+        <li><b>Your invitation</b><span>It has the date, the time and your Zoom link.</span></li>
+        <li><b>Recording</b><span>The call will be recorded for quality and security purposes, for internal use only.</span></li>
+      </ul>
+      <div class="actions"><a class="btn open" href="https://mail.google.com/mail/u/0/#search/from%3Acalendly.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3z"/><path d="m3 7 9 7 9-7"/></svg>Open invitation in Gmail</a><a class="btn glass" href="https://outlook.live.com/mail/" target="_blank" rel="noopener">Open in Outlook</a></div>
+      <p>Need another time? <a id="move" href="mailto:genesisrojova@gmail.com?subject=Discovery%20call" target="_blank" rel="noopener">Reschedule the call</a> or <a href="/">go back to the portfolio</a>.</p>
+    </div>
   </div>
 </main>
 <script>
 {
-  // Enlarge the calendar to fill its box. Calendly reports how tall its content is,
-  // and leaves over 100px empty under the month, so that part may run past the box.
+  const box = document.getElementById('calendar'), frame = document.getElementById('booking'), main = document.getElementById('main');
+  const app = document.querySelector('.app'), pad = 28;
+  // Calendly leaves over 100px empty under the month, so that part may run past the box.
   // The details form uses its full height, so there the calendar keeps to the box.
-  const box = document.getElementById('calendar'), frame = document.getElementById('booking');
   const spare = 90;
   let content = 602, form = false;
+  const phone = () => matchMedia('(max-width: 860px)').matches;
+  // Wide screens get the month and the open times side by side; smaller ones get one step at a time.
+  const wide = !phone() && innerWidth - 300 - pad >= 800;
+  const base = wide ? 800 : 440;
   const fit = () => {
     const needed = form ? content : content - spare;
-    const scale = Math.max(1, Math.min(1.4, box.clientHeight / needed, box.clientWidth / 540));
+    let scale = 1;
+    if (!phone()) {
+      scale = Math.max(.9, Math.min(1.7, box.clientHeight / (602 - spare), (innerWidth - 300 - pad) / base));
+      main.style.width = base * scale + pad + 'px';
+    } else main.style.width = '';
     const room = box.clientHeight / scale;
     frame.style.width = 100 / scale + '%';
     frame.style.height = (!form && needed <= room ? Math.max(content, room) : room) + 'px';
@@ -86,11 +113,34 @@
   addEventListener('resize', fit);
   addEventListener('message', e => {
     if (e.origin !== 'https://calendly.com' || !e.data) return;
-    if (e.data.event === 'calendly.date_and_time_selected') { form = true; fit(); }
-    if (e.data.event !== 'calendly.page_height') return;
-    const h = parseInt(e.data.payload && e.data.payload.height, 10);
-    if (h > 300 && h < 3000) { content = h; fit(); }
+    const { event, payload } = e.data;
+    if (event === 'calendly.date_and_time_selected') { form = true; fit(); }
+    if (event === 'calendly.page_height') {
+      const h = parseInt(payload && payload.height, 10);
+      if (h > 300 && h < 3000) { content = h; fit(); }
+    }
+    if (event === 'calendly.event_scheduled') {
+      const id = payload && payload.invitee && String(payload.invitee.uri).split('/').pop();
+      if (/^[\w-]{16,}$/.test(id)) document.getElementById('move').href = 'https://calendly.com/reschedulings/' + id;
+      document.getElementById('pick').hidden = true;
+      document.getElementById('pick').style.display = 'none';
+      const done = document.getElementById('done');
+      done.hidden = false;
+      done.focus();
+    }
   });
+  const link = new URL('https://calendly.com/genesisrojova/30min');
+  const ask = { embed_type: 'Inline', embed_domain: location.hostname, hide_event_type_details: 1, hide_gdpr_banner: 1, primary_color: '1d5788', text_color: '17222c' };
+  if (wide) {
+    // Open on the next working day so its times show straight away.
+    const d = new Date();
+    do d.setDate(d.getDate() + 1); while ([0, 6].includes(d.getDay()) || ['11-25', '0-1'].includes(d.getMonth() + '-' + d.getDate()));
+    const two = n => String(n).padStart(2, '0');
+    ask.month = d.getFullYear() + '-' + two(d.getMonth() + 1);
+    ask.date = ask.month + '-' + two(d.getDate());
+  }
+  for (const k in ask) link.searchParams.set(k, ask[k]);
+  frame.src = link;
   fit();
 }
 </script>
