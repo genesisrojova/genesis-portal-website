@@ -136,6 +136,22 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .close .lead { max-width: 27em; } .close h2 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); }
 .foot { background: var(--night); color: #cbd4da; padding-block: 22px; } .foot .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 26px; } .foot span { margin-right: auto; } .foot a { padding-block: 8px; text-underline-offset: 4px; }
 
+/* Section backgrounds */
+.quick { background: radial-gradient(60% 120% at 100% 0, #fbe9bd, rgba(251,233,189,0)), radial-gradient(70% 130% at 0 100%, #bcd7ec, rgba(188,215,236,0)), #f4f8fb; }
+.quick .lead { color: #3f4d58; }
+.quick .fit { background: var(--white); border-color: transparent; }
+#services { background: radial-gradient(70% 90% at 85% 0, #3f86bd, rgba(63,134,189,0)), linear-gradient(160deg, #1d5788, #12324d); }
+#services h2 { color: var(--white); } #services .note { color: #dbe6ee; } #services .area { border-color: transparent; box-shadow: 0 14px 34px rgba(5,18,30,.32); }
+#experience { background: linear-gradient(rgba(226,236,244,.74), rgba(226,236,244,.6)), url(/img/stock/laptop.webp) center / cover; }
+.jobs > * { background: rgba(255,255,255,.95); border-radius: 14px; padding: clamp(18px, 2.2vw, 32px); box-shadow: 0 14px 34px rgba(16,42,64,.18); }
+.jobs { gap: 20px; }
+#pricing { background: radial-gradient(60% 90% at 0 0, #cfe2f1, rgba(207,226,241,0)), radial-gradient(70% 100% at 100% 100%, #f8dfa4, rgba(248,223,164,0)), #faf5e8; }
+#pricing .lead { color: #3f4d58; }
+.custom { background: radial-gradient(60% 100% at 100% 0, #9fc6e4, rgba(159,198,228,0)), linear-gradient(150deg, #e6f0f8, #c6ddef); }
+.start { background: linear-gradient(100deg, rgba(18,50,77,.97) 40%, rgba(29,87,136,.78)), url(/img/stock/planner.webp) right center / cover; color: var(--white); }
+.start .steps p { color: #dbe6ee; } .start .steps li::before { background: var(--gold); color: var(--ink); }
+.garden { background: linear-gradient(90deg, rgba(247,248,240,.45), rgba(247,248,240,.86) 42%, rgba(247,248,240,.7)), url(/img/stock/garden.webp) center / cover; }
+
 @media (max-width: 1060px) {
   .nav .wrap { flex-wrap: wrap; gap: 0 12px; padding-block: 8px; } .links { order: 3; width: 100%; overflow-x: auto; padding-block: 8px 4px; scrollbar-width: none; } .links a { flex: none; } html { scroll-padding-top: 136px; }
   .screen { min-height: 0; padding-block: 32px; }
@@ -160,7 +176,7 @@ section { padding-block: clamp(52px, 6vw, 88px); }
   .heat { padding: 8px; border: 0; } .heat h4, .key, .heat text { display: none; } .board { gap: 6px; padding: 8px; } .deal { color: transparent; padding: 0; height: 20px; margin-bottom: 5px; } .board h4 { font-size: 0; padding: 0; } .inbox { left: 8px; right: 8px; bottom: 8px; } .inbox li { padding: 6px 9px; } .inbox em { display: none; }
   .custom .wrap { grid-template-columns: 1fr; gap: 12px; } .custom .lead { font-size: 1rem; margin-top: 6px; } .scope { display: none; } .build { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 14px 16px; } .build h3 { font-size: 1.3rem; } .from { margin: 0; flex-wrap: nowrap; } .from span { font-size: .95rem; padding: 4px 9px; } .from strong { font-size: 2rem; } .higher { grid-column: 1 / -1; margin: 0; padding: 9px 12px; font-size: 1rem; line-height: 1.35; } .want, .four { grid-column: 1 / -1; margin: 0; padding: 0; font-size: 1.05rem; } .want { font-size: 1.15rem; } .four { display: grid; grid-template-columns: auto auto; } .four li { padding-block: 2px; border: 0; } .build .btn { grid-column: 1 / -1; min-height: 44px; }
   .links a { padding-inline: 13px; }
-  .exp { padding-block: 28px; } .jobs { gap: 18px; margin-top: 14px; } .jobs li { padding-block: 2px; font-size: 1rem; }
+  .exp { padding-block: 28px; } .jobs { gap: 12px; margin-top: 14px; } .jobs li { padding-block: 2px; font-size: 1rem; }
   .quick { padding-block: 24px; } .quick h2 { font-size: 1.75rem; } .quick .lead { font-size: 1rem; margin-top: 4px; } .pick { margin-top: 12px; }
   .chips { gap: 6px; } .chips button { min-height: 40px; padding: 5px 10px; font-size: .9375rem; }
   .fit { padding: 12px 14px; } .fit p { font-size: .9375rem; } .fit .price { font-size: 1.9rem; }
