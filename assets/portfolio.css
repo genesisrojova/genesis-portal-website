@@ -108,7 +108,7 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .build { display: flex; flex-direction: column; background: var(--white); color: var(--ink); border-radius: 14px; padding: clamp(20px, 2.2vw, 32px); }
 .build :focus-visible { outline-color: var(--blue); }
 .build h3 { font-size: 1.7rem; }
-.from { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 14px; } .from span { background: var(--cta); color: var(--white); font-weight: 600; font-size: 1.15rem; border-radius: 6px; padding: 6px 13px; align-self: center; } .from strong { font-size: clamp(3rem, 4.8vw, 4.3rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.from { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 14px; } .from span { background: var(--cta); color: var(--white); font-weight: 600; font-size: 1.15rem; border-radius: 6px; padding: 6px 13px; align-self: center; } .from strong { font-size: clamp(2.6rem, 4.1vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
 .higher { margin-top: 16px; padding: 13px 16px; background: #fdeee8; border-radius: 8px; font-weight: 500; line-height: 1.45; } .higher strong { font-weight: 700; }
 .want { font: 500 clamp(1.5rem, 2.1vw, 2rem)/1.2 'Bodoni Moda', Georgia, serif; font-variation-settings: 'opsz' 24; margin-block: auto; padding-block: 14px; }
 .build .btn { margin-top: auto; }
@@ -122,8 +122,8 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .about { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .about img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 14px 40px rgba(16,26,34,.18); } .about p { margin-top: 14px; max-width: 42em; font-size: 1.1rem; }
 
-.close { position: relative; background: var(--night) url(/img/stock/hall.webp) center / cover; } .close::before { content: ""; position: absolute; inset: 0; background: rgba(12,20,27,.8); } .close .wrap { position: relative; }
-.close h2 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); }
+.close { position: relative; background: var(--night); overflow: hidden; } .close::before { content: ""; position: absolute; inset: 0 0 0 36%; background: linear-gradient(90deg, var(--night), rgba(16,26,34,.25) 45%, rgba(16,26,34,0)), url(/img/stock/desk.webp) center / cover; } .close .wrap { position: relative; }
+.close .lead { max-width: 27em; } .close h2 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); }
 .foot { background: var(--night); color: #cbd4da; padding-block: 22px; } .foot .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 26px; } .foot span { margin-right: auto; } .foot a { padding-block: 8px; text-underline-offset: 4px; }
 
 @media (max-width: 1060px) {
@@ -139,6 +139,7 @@ section { padding-block: clamp(52px, 6vw, 88px); }
   .hero .wrap { min-height: 0; padding-block: 8px 40px; } .say { width: 100%; }
 }
 @media (max-width: 860px) {
+  .close::before { inset: 0; background: linear-gradient(rgba(16,26,34,.8), rgba(16,26,34,.8)), url(/img/stock/desk.webp) center / cover; }
   .nav { position: static; } html { scroll-padding-top: 0; }
   .pick, .jobs, .plans, .about { grid-template-columns: minmax(0, 1fr); }
   .fit p { min-height: 0; } .plan > div, .main-plan > div { min-height: 0; }

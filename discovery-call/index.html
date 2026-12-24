@@ -23,8 +23,10 @@
   .side h1 { font-size: clamp(2.1rem, 3.3vw, 3.7rem); line-height: 1; margin-top: auto; }
   .who { margin-top: 8px; font-size: 1.1rem; color: #e6ecee; }
   .side dl { margin-top: 14px; }
-  .side dl div { display: grid; grid-template-columns: 4.4em 1fr; border-top: 1px solid rgba(255,255,255,.28); padding-block: 8px; line-height: 1.35; }
+  .side dl div { display: grid; grid-template-columns: 5.4em 1fr; border-top: 1px solid rgba(255,255,255,.28); padding-block: 8px; line-height: 1.35; }
   .side dt { font-weight: 600; } .side dd { margin: 0; color: #e0e7ea; }
+
+  .help { font-size: .95rem; color: #e0e7ea; border-top: 1px solid rgba(255,255,255,.28); padding-top: 9px; }
 
   .main { display: flex; flex-direction: column; padding: 14px; background: var(--stone); }
   .card { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: 0 18px 50px rgba(16,26,34,.2); }
@@ -33,7 +35,7 @@
   .calendar { position: relative; flex: 1; min-height: 0; overflow: hidden; }
   .calendar p { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); }
   .calendar iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
-  .fine { background: #e9eef1; padding: 8px 22px; font-size: .92rem; line-height: 1.4; } .fine a { color: var(--blue); font-weight: 500; }
+  .fine { display: none; background: #e9eef1; padding: 8px 22px; font-size: .92rem; line-height: 1.4; } .fine a { color: var(--blue); font-weight: 500; }
 
   .done { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 3svh, 32px); padding: clamp(22px, 4vw, 64px); background: var(--blue); color: var(--white); overflow: auto; }
   .done[hidden] { display: none; }
@@ -46,9 +48,9 @@
   @media (max-width: 860px) {
     .app { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
     .side { padding: 4px 18px 12px; min-height: 118px; } .side img { left: auto; width: 46%; object-position: 50% 10%; } .side::after { background: linear-gradient(90deg, var(--night) 54%, rgba(16,26,34,.35) 74%, rgba(16,26,34,0)); }
-    .side h1 { font-size: 1.6rem; max-width: 8.4em; } .side .who, .side dl { display: none; }
+    .side h1 { font-size: 1.6rem; max-width: 8.4em; } .side .who, .side dl, .help { display: none; }
     .main { flex: 1; padding: 8px; } .top { padding: 10px 14px; } .top h2 { font-size: 1.4rem; } .top p { font-size: 1rem; }
-    .calendar { flex: none; height: max(500px, 100svh - 330px); } .fine { padding-inline: 14px; }
+    .calendar { flex: none; height: max(500px, 100svh - 330px); } .fine { display: block; padding-inline: 14px; }
     .done { padding: 20px; gap: 14px; } .done h2 { font-size: 2.4rem; } .done .lead { font-size: 1.1rem; } .done li { grid-template-columns: 1fr; gap: 0; padding-block: 9px; } .done .btn { width: 100%; }
   }
 </style>
@@ -56,7 +58,7 @@
 <body class="folio">
 <main class="app">
   <div class="side dark">
-    <img src="/img/banner-phone.webp" width="1080" height="1013" alt="Genesis Rojo in a blue shirt, standing in a garden">
+    <img src="/img/booking.webp" width="1500" height="1407" alt="Genesis Rojo in a blue shirt, standing in a garden">
     <a class="back" href="/">Back to portfolio</a>
     <h1>Discovery call with Genesis Rojo</h1>
     <p class="who">Virtual Assistant for founders and CEOs</p>
@@ -64,7 +66,9 @@
       <div><dt>About</dt><dd>What's taking up your time, and what I can take over or build</dd></div>
       <div><dt>When</dt><dd>Monday to Friday, 9 AM to 2 PM US Eastern time</dd></div>
       <div><dt>Where</dt><dd>On Zoom, with the link sent by email</dd></div>
+      <div><dt>Recorded</dt><dd>For quality and security purposes, for internal use only</dd></div>
     </dl>
+    <p class="help">Calendar not loading? <a href="https://calendly.com/genesisrojova/30min" target="_blank" rel="noopener">Open Calendly</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
   </div>
 
   <div class="main" id="main">
@@ -89,20 +93,19 @@
 <script>
 {
   const box = document.getElementById('calendar'), frame = document.getElementById('booking'), main = document.getElementById('main');
-  const app = document.querySelector('.app'), pad = 28;
+  const pad = 28;
   // Calendly leaves over 100px empty under the month, so that part may run past the box.
   // The details form uses its full height, so there the calendar keeps to the box.
-  const spare = 90;
+  const spare = 106;
   let content = 602, form = false;
   const phone = () => matchMedia('(max-width: 860px)').matches;
-  // Wide screens get the month and the open times side by side; smaller ones get one step at a time.
-  const wide = !phone() && innerWidth - 300 - pad >= 800;
-  const base = wide ? 800 : 440;
+  // This width shows the month with little room left over at the sides.
+  const base = 440;
   const fit = () => {
     const needed = form ? content : content - spare;
     let scale = 1;
     if (!phone()) {
-      scale = Math.max(.9, Math.min(1.7, box.clientHeight / (602 - spare), (innerWidth - 300 - pad) / base));
+      scale = Math.max(1, Math.min(1.9, box.clientHeight / (602 - spare), (innerWidth - 300 - pad) / base));
       main.style.width = base * scale + pad + 'px';
     } else main.style.width = '';
     const room = box.clientHeight / scale;
@@ -131,14 +134,6 @@
   });
   const link = new URL('https://calendly.com/genesisrojova/30min');
   const ask = { embed_type: 'Inline', embed_domain: location.hostname, hide_event_type_details: 1, hide_gdpr_banner: 1, primary_color: '1d5788', text_color: '17222c' };
-  if (wide) {
-    // Open on the next working day so its times show straight away.
-    const d = new Date();
-    do d.setDate(d.getDate() + 1); while ([0, 6].includes(d.getDay()) || ['11-25', '0-1'].includes(d.getMonth() + '-' + d.getDate()));
-    const two = n => String(n).padStart(2, '0');
-    ask.month = d.getFullYear() + '-' + two(d.getMonth() + 1);
-    ask.date = ask.month + '-' + two(d.getDate());
-  }
   for (const k in ask) link.searchParams.set(k, ask[k]);
   frame.src = link;
   fit();
