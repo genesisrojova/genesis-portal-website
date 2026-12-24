@@ -34,7 +34,7 @@ section { padding-block: clamp(72px, 9vw, 136px); }
 .nav .links a:hover { color: var(--ink); }
 
 .foot { background: var(--deep); color: #d5e2ea; padding-block: 30px; font-size: 1rem; }
-.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.foot .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 28px; }
 .foot span { margin-right: auto; }
 .foot a { padding-block: 8px; text-underline-offset: 4px; }
 
