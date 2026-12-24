@@ -71,7 +71,7 @@
       <div><dt>Where</dt><dd>On Zoom, with the link sent by email</dd></div>
       <div><dt>Recorded</dt><dd>For quality and security purposes, for internal use only</dd></div>
     </dl>
-    <p class="help">Calendar not loading? <a href="https://calendly.com/genesisrojova/30min" target="_blank" rel="noopener">Open Calendly</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
+    <p class="help">Calendar not loading? <a href="https://calendly.com/genesisrojova/30min?timezone=America/New_York" target="_blank" rel="noopener">Open Calendly</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
     </div>
   </div>
 
@@ -80,7 +80,7 @@
       <div class="top"><h2>Pick a day and time</h2><p><strong>30-minute meeting.</strong> We can extend it if we need more time.</p></div>
       <!-- To switch booking service, change the address in the script and in the link below. -->
       <div class="calendar" id="calendar"><p>Loading open times</p><iframe id="booking" title="Choose a date and time for your discovery call"></iframe></div>
-      <p class="fine"><strong>This call will be recorded</strong> for quality and security purposes, for internal use only. Not loading? <a href="https://calendly.com/genesisrojova/30min" target="_blank" rel="noopener">Open Calendly</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
+      <p class="fine"><strong>This call will be recorded</strong> for quality and security purposes, for internal use only. Not loading? <a href="https://calendly.com/genesisrojova/30min?timezone=America/New_York" target="_blank" rel="noopener">Open Calendly</a> or <a href="mailto:genesisrojova@gmail.com?subject=Discovery%20call">email me</a>.</p>
     </div>
     <div class="card done" id="done" tabindex="-1" hidden>
       <div><h2>You're booked.</h2><p class="lead">Your discovery call with Genesis Rojo is confirmed. The invitation is on its way to your email.</p></div>
@@ -143,7 +143,7 @@
     }
   });
   const link = new URL('https://calendly.com/genesisrojova/30min');
-  const ask = { embed_type: 'Inline', embed_domain: location.hostname, hide_event_type_details: 1, hide_gdpr_banner: 1, primary_color: '1d5788', text_color: '17222c' };
+  const ask = { embed_type: 'Inline', embed_domain: location.hostname, hide_event_type_details: 1, hide_gdpr_banner: 1, primary_color: '1d5788', text_color: '17222c', timezone: 'America/New_York' };
   for (const k in ask) link.searchParams.set(k, ask[k]);
   frame.src = link;
   fit();
