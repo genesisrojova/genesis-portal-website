@@ -103,9 +103,11 @@
   const base = 440;
   const fit = again => {
     const needed = form ? content : content - spare;
+    // Months with six weeks are about 50px taller.
+    const month = Math.min(660, Math.max(602, content));
     let scale = 1;
     if (!phone()) {
-      scale = Math.max(1, Math.min(1.9, box.clientHeight / (602 - spare), (innerWidth - 300 - pad) / base));
+      scale = Math.max(1, Math.min(1.9, box.clientHeight / (month - spare), (innerWidth - 300 - pad) / base));
       main.style.width = base * scale + pad + 'px';
     } else main.style.width = '';
     // The header can wrap differently at the new width, so measure once more.
