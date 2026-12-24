@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/portfolio.css">
 <style>
-  .app { display: grid; grid-template-columns: minmax(280px, 1fr) auto; height: 100svh; min-height: 540px; background: var(--night); }
+  .app { display: grid; grid-template-columns: minmax(280px, 1fr) auto; grid-template-rows: minmax(0, 1fr); height: 100svh; min-height: 540px; background: var(--night); }
   .side { position: relative; background: var(--night); color: var(--white); padding: 18px clamp(22px, 2.6vw, 48px) 24px; display: flex; flex-direction: column; overflow: hidden; }
   .side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 20%; }
   .side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(11,22,26,.45), rgba(11,22,26,0) 16%, rgba(11,22,26,0) 34%, rgba(11,22,26,.82) 62%, rgba(11,22,26,.95)); }
@@ -37,9 +37,10 @@
   .calendar iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
   .fine { display: none; background: #e9eef1; padding: 8px 22px; font-size: .92rem; line-height: 1.4; } .fine a { color: var(--blue); font-weight: 500; }
 
-  .done { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 3svh, 32px); padding: clamp(22px, 4vw, 64px); background: var(--blue); color: var(--white); overflow: auto; }
-  .done[hidden] { display: none; }
-  .done h2 { font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1; } .done .lead { color: var(--white); font-size: 1.25rem; }
+  .done { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 3svh, 32px); padding: clamp(22px, 3vw, 56px); background: var(--blue); color: var(--white); overflow: auto; }
+  .done[hidden] { display: none; } .done:focus { outline: 0; } .booked { width: min(820px, 60vw) !important; }
+  .app:has(.booked) :is(.side dl, .help) { display: none; }
+  .done h2 { font-size: clamp(2.8rem, 4.6vw, 4.6rem); line-height: 1; } .done .lead { color: var(--white); font-size: 1.25rem; }
   .done li { font-size: clamp(1.0625rem, 1.25vw, 1.4rem); display: grid; grid-template-columns: 8em 1fr; gap: 4px 16px; padding-block: 13px; border-top: 1px solid rgba(255,255,255,.35); line-height: 1.4; } .done b { font-weight: 600; }
   .done .actions { margin: 0; } .done .btn { min-height: 58px; padding-inline: 28px; font-size: 1.1rem; } .done .open { background: var(--white); color: var(--blue); box-shadow: 0 10px 28px rgba(0,0,0,.25); } .done .open:hover { background: #e3edf4; }
   .done svg { width: 22px; height: 22px; margin-right: 10px; } .done > p a { font-weight: 600; text-underline-offset: 4px; }
@@ -49,7 +50,7 @@
     .app { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
     .side { padding: 4px 18px 12px; min-height: 118px; } .side img { left: auto; width: 46%; object-position: 50% 10%; } .side::after { background: linear-gradient(90deg, var(--night) 54%, rgba(16,26,34,.35) 74%, rgba(16,26,34,0)); }
     .side h1 { font-size: 1.6rem; max-width: 8.4em; } .side .who, .side dl, .help { display: none; }
-    .main { flex: 1; padding: 8px; } .top { padding: 10px 14px; } .top h2 { font-size: 1.4rem; } .top p { white-space: normal; }
+    .main { flex: 1; padding: 8px; } .booked { width: auto !important; } .top { padding: 10px 14px; } .top h2 { font-size: 1.4rem; } .top p { white-space: normal; }
     .calendar { flex: none; height: max(500px, 100svh - 330px); } .fine { display: block; padding-inline: 14px; }
     .done { padding: 20px; gap: 14px; } .done h2 { font-size: 2.4rem; } .done .lead { font-size: 1.1rem; } .done li { grid-template-columns: 1fr; gap: 0; padding-block: 9px; } .done .btn { width: 100%; }
   }
@@ -133,6 +134,7 @@
       document.getElementById('pick').hidden = true;
       document.getElementById('pick').style.display = 'none';
       const done = document.getElementById('done');
+      main.classList.add('booked');
       done.hidden = false;
       done.focus();
     }
