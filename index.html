@@ -12,7 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home.css?v=2">
+<link rel="stylesheet" href="/assets/home.css?v=3">
+<script>try { if (localStorage.getItem('motion') === 'off') document.documentElement.classList.add('still'); } catch {}</script>
 </head>
 <body>
 
@@ -26,8 +27,9 @@
 <div class="hero">
   <picture><source media="(max-width: 860px)" srcset="/img/banner-phone.webp" width="1080" height="1013"><img src="/img/banner.webp" width="3260" height="1160" alt="Genesis Rojo in a blue shirt, standing in a garden" fetchpriority="high"></picture>
   <div class="say">
-    <h1><span>You built the business.</span> <span>Let me run <em>the busywork.</em></span></h1>
-    <p>I'm Genesis, a Virtual Assistant who also builds websites and systems. Hand me the inbox, the follow-ups and the reports, and take your day back.</p>
+    <h1><span class="line"><span class="word"><span style="--n:0">You</span></span> <span class="word"><span style="--n:1">built</span></span> <span class="word"><span style="--n:2">the</span></span> <span class="word"><span style="--n:3">business.</span></span></span> <span class="line"><span class="word"><span style="--n:4">Let</span></span> <span class="word"><span style="--n:5">me</span></span> <span class="word"><span style="--n:6">run</span></span> <em class="glitch" data-text="the busywork."><span class="word"><span style="--n:7">the</span></span> <span class="word"><span style="--n:8">busywork.</span></span></em></span></h1>
+    <p>I'm Genesis, a Virtual Assistant who also builds websites and systems.</p>
+    <p class="typed">Hand me <b>your to-do list.</b></p>
     <div class="actions"><a class="btn" href="/discovery-call/">Book a discovery call<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a><a class="btn glass" href="#services">See how I can help<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a></div>
   </div>
   <ul class="facts"><li><strong>1 person</strong> for admin, websites and systems</li><li><strong>7 years</strong> in customer service</li><li><strong>4 languages</strong> spoken</li><li><strong>30 minutes</strong> to talk it through</li></ul>
@@ -133,6 +135,7 @@
   <div class="both"><p><strong>Need something different?</strong> Mix tasks from different plans, combine a plan with a build, or start small. Tell me your needs and we'll look for the right match.</p><a class="btn" href="/discovery-call/">Find my match<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a></div>
 </div></section>
 
+<div class="liquid" aria-hidden="true"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60C200 0 400 0 600 60S1000 120 1200 60S1600 0 1800 60S2200 120 2400 60V120H0Z"/></svg><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 70C150 20 450 20 600 70S1050 120 1200 70S1650 20 1800 70S2250 120 2400 70V120H0Z"/></svg></div>
 <section class="start"><div class="wrap">
   <h2>From first hello to steady help, in six steps</h2>
   <ol class="steps">
@@ -148,11 +151,12 @@
 <section class="close"><div class="wrap">
   <h2>What would you do with <em>your week back?</em></h2>
   <p class="lead">Let's find out. Pick a time that suits you. Calls usually take 30 minutes, and we can extend if we need to.</p>
-  <div class="actions"><a class="btn" href="/discovery-call/">Book a discovery call<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a><a class="btn glass" href="mailto:genesisrojova@gmail.com">genesisrojova@gmail.com</a></div>
+  <div class="actions"><a class="btn" href="/discovery-call/">Book a discovery call<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a><a class="btn glass" href="mailto:genesisrojova@gmail.com">genesisrojova@gmail.com</a><button class="hold" type="button" data-copy="genesisrojova@gmail.com" hidden><span aria-live="polite">Hold to copy email</span></button></div>
 </div></section>
 </main>
 
-<footer class="foot"><div class="wrap"><span>© 2026 Genesis Rojo</span><a href="mailto:genesisrojova@gmail.com">Email</a><a href="https://www.linkedin.com/in/genesis-rojo-51979b3a3/">LinkedIn</a></div></footer>
+<footer class="foot"><div class="wrap"><span>© 2026 Genesis Rojo</span><button class="switch" type="button" role="switch" aria-checked="true" hidden>Motion<i></i></button><a href="mailto:genesisrojova@gmail.com">Email</a><a href="https://www.linkedin.com/in/genesis-rojo-51979b3a3/">LinkedIn</a></div></footer>
+<script src="/assets/motion.js?v=1"></script>
 <script src="/assets/comments.js"></script>
 </body>
 </html>
