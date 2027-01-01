@@ -110,7 +110,7 @@ section { position: relative; isolation: isolate; border-radius: var(--round) va
 .steps li:not(:last-child)::after { content: ""; position: absolute; left: 62px; right: 0; top: 30px; height: 3px; background: #17363f; }
 .steps h3 { font: 600 1.4rem/1.1 var(--serif); } .steps p { margin-top: 6px; line-height: 1.42; }
 
-.close { --bg: var(--night); color: #fff; padding-bottom: clamp(56px, 6.4vw, 104px); } .close::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 34%; background: linear-gradient(90deg, var(--night), rgba(14,31,46,.3) 42%, rgba(14,31,46,0)), url(/img/stock/desk.webp) center / cover; }
+.close { --bg: var(--night); color: #fff; padding-bottom: clamp(56px, 6.4vw, 104px); } .close::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 34%; background: linear-gradient(90deg, var(--night), rgba(14,31,46,.3) 42%, rgba(14,31,46,0)), url(/img/stock/desk.webp) center / cover; mask: linear-gradient(90deg, transparent 2px, #000 14px); }
 .close h2 { font-size: clamp(2.7rem, 5.4vw, 5.2rem); max-width: 10em; } .close .lead { max-width: 27em; color: #e8eef2; }
 .foot { background: var(--night); color: #cbd4da; padding-block: 20px; border-top: 1px solid rgba(255,255,255,.14); } .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; } .foot span { margin-right: auto; } .foot a { padding-block: 8px; text-underline-offset: 4px; }
 
