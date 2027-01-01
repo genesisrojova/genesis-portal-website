@@ -1,21 +1,21 @@
 /* Motion for the home page. Without this file, or with reduced motion on, the page is complete and still. */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const all = (s, r = document) => [...r.querySelectorAll(s)];
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const coral = ['#ff7f5c', '#ff9a7c', '#e2b566', '#f1e8d8'];
+  let sparks;
   const root = document.documentElement, still = () => root.classList.contains('still');
 
   /* The visitor's own on and off switch, in the footer */
-  const knob = document.querySelector('.switch');
-  knob.hidden = false; knob.setAttribute('aria-checked', !still());
+  const knob = document.querySelector('.switch'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  knob.hidden = calm; knob.setAttribute('aria-checked', !still());
   knob.addEventListener('click', () => {
     const on = still();
     root.classList.toggle('still', !on); knob.setAttribute('aria-checked', on); knob.classList.add('used');
     try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch {}
     if (on) start();
   });
-  if (!still()) start();
+  if (!still() && !calm) start();
 
   function start() {
   if (root.classList.contains('motion')) return;
@@ -47,10 +47,10 @@
 
   /* Pop in */
   const pops = all('.gains li, .plan, .build, .or, .both, .steps li');
-  pops.forEach(el => { el.classList.add('pop'); el.style.setProperty('--n', [...el.parentNode.children].indexOf(el) % 3); });
+  pops.forEach(el => { el.classList.add('pop'); el.style.setProperty('--n', [...el.parentNode.children].indexOf(el) % (el.matches('.steps li') ? 6 : 3)); });
   seen(pops, el => {
     el.classList.add('in');
-    if (el.matches('.steps li:last-child')) setTimeout(() => { const b = el.getBoundingClientRect(); burst(b.left + 31, b.top + 31, 26); }, 500);
+    if (el.matches('.steps li:last-child')) setTimeout(() => { const b = el.getBoundingClientRect(); burst(b.left + 31, b.top + 31, 26); }, 800);
   }, .15);
 
   /* Count up */
@@ -85,6 +85,7 @@
   })();
 
   /* Burst: sparks from the main buttons and the last step */
+  sparks = burst;
   function burst(x, y, amount = 16) {
     if (still() || y < 80) return;
     for (let i = 0; i < amount; i++) {
@@ -120,7 +121,7 @@
   });
 
   /* Magnetic buttons: the button leans to the cursor, its label leans further */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) all('.btn').forEach(btn => {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) all('.btn:not(.plan .btn, .build .btn)').forEach(btn => {
     const label = document.createElement('span'); label.className = 'label';
     const text = [...btn.childNodes].find(n => n.nodeType === 3); text.replaceWith(label); label.append(text);
     btn.addEventListener('pointermove', e => {
@@ -129,6 +130,16 @@
       btn.style.setProperty('--x', x * 14 + 'px'); btn.style.setProperty('--y', y * 10 + 'px');
     });
     btn.addEventListener('pointerleave', () => { btn.style.removeProperty('--x'); btn.style.removeProperty('--y'); });
+  });
+
+  /* Solid 3D: price cards tilt toward the cursor */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) all('.plan, .build').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (still()) return;
+      const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      card.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 7}deg)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   });
 
   /* Menu pill: glides to the section on screen; its front edge moves first */
@@ -148,14 +159,21 @@
   all('.hero, main section').forEach(s => spy.observe(s));
   }
 
-  /* Hold to copy: fills while held, drains back if let go early */
+  /* Phones: the booking button stays in reach between the first and last sections */
+  const dock = document.querySelector('.dock'), ends = new Set();
+  const edge = new IntersectionObserver(entries => {
+    entries.forEach(e => ends[e.isIntersecting ? 'add' : 'delete'](e.target)); dock.classList.toggle('up', !ends.size); dock.inert = !!ends.size;
+  });
+  all('.hero, .close, .foot').forEach(el => edge.observe(el));
+
+  /* Hold to copy: fills while held, drains back and says so if let go early */
   const hold = document.querySelector('.hold');
   if (hold && navigator.clipboard) {
     const say = hold.querySelector('span'), first = say.textContent; let timer, held = false; hold.hidden = false;
-    const copy = () => navigator.clipboard.writeText(hold.dataset.copy).then(() => { say.textContent = 'Email copied'; }, () => { say.textContent = hold.dataset.copy; })
+    const copy = () => navigator.clipboard.writeText(hold.dataset.copy).then(() => { say.textContent = 'Email copied'; const b = hold.getBoundingClientRect(); if (root.classList.contains('motion')) sparks(b.left + b.width / 2, b.top + b.height / 2, 24); }, () => { say.textContent = hold.dataset.copy; })
       .then(() => { hold.classList.add('done'); setTimeout(() => { hold.classList.remove('done', 'down'); say.textContent = first; }, 2600); });
-    const down = () => { if (held || hold.matches('.done')) return; held = true; hold.classList.add('down'); timer = setTimeout(copy, 900); };
-    const up = () => { if (!held) return; held = false; clearTimeout(timer); if (!hold.matches('.done')) hold.classList.remove('down'); };
+    const down = () => { if (held || hold.matches('.done')) return; say.textContent = first; held = true; hold.classList.add('down'); timer = setTimeout(copy, 900); };
+    const up = () => { if (!held) return; held = false; clearTimeout(timer); if (!hold.matches('.done') && say.textContent === first) { hold.classList.remove('down'); say.textContent = 'Keep holding'; setTimeout(() => { if (say.textContent === 'Keep holding') say.textContent = first; }, 1400); } };
     hold.addEventListener('pointerdown', down); ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(t => hold.addEventListener(t, up));
     hold.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down(); } }); hold.addEventListener('keyup', up);
     hold.addEventListener('contextmenu', e => e.preventDefault());

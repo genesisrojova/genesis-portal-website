@@ -101,7 +101,7 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .pitch { grid-column: 1 / -1; }
 .browser { border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(29,87,136,.25); background: var(--white); color: var(--ink); }
 .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #e6e8ea; font-size: .875rem; } .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; } .bar span { flex: 1; margin-left: 10px; background: var(--white); border-radius: 6px; padding: 4px 12px; color: var(--soft); }
-.site { position: relative; flex: 1; min-height: 130px; background: url(/img/stock/restaurant.webp) center / cover; color: var(--white); padding: 14px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+.site { position: relative; flex: 1; min-height: 130px; background: url(/img/stock/restaurant-2.webp) center / cover; color: var(--white); padding: 14px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
 .site::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.8)); } .site > * { position: relative; }
 .site strong { font: 500 1.4rem/1.1 'Newsreader', Georgia, serif; } .site em { align-self: flex-start; font-style: normal; font-weight: 600; background: var(--white); color: var(--ink); border-radius: 4px; padding: 6px 12px; margin-top: 10px; font-size: .875rem; }
 .browser { flex: 1; display: flex; flex-direction: column; margin-top: 18px; }
